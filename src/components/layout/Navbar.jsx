@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { usePlacement } from '../../context/PlacementContext';
+import { InstallAppButton } from '../specialized/InstallAppButton';
 import {
   Flame,
   LogIn,
@@ -188,6 +189,8 @@ export function Navbar() {
           )}
         </div>
 
+        <InstallAppButton className="hidden sm:block" />
+
         {/* Streak Pill */}
         <div
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-semibold text-red-300"
@@ -262,6 +265,7 @@ export function Navbar() {
                 </NavLink>
               );
             })}
+            <InstallAppButton className="col-span-2 flex justify-center pt-1" />
           </div>
         </div>
       )}
