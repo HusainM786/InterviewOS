@@ -75,7 +75,7 @@ export function Navbar() {
         className="flex items-center gap-2.5 cursor-pointer select-none group shrink-0"
         title="PlacementOS Home"
       >
-        <span className="font-display font-bold text-lg sm:text-xl 2xl:text-2xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-100 to-red-400">
+        <span className="font-display font-bold text-base sm:text-xl 2xl:text-2xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-100 to-red-400">
           PlacementOS
         </span>
         <span className="hidden 2xl:inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-red-500/10 text-red-400 border border-red-500/20 whitespace-nowrap">
@@ -105,21 +105,22 @@ export function Navbar() {
 
       {/* Right Controls: APK Download, Quick Action, Streak, Profile & Logout */}
       <div className="flex items-center gap-1.5 2xl:gap-2 shrink-0">
-        {/* Download Android APK Button (Menu Bar) */}
+        {/* Download Android APK Button (Menu Bar - visible on phone & desktop) */}
         {!inAndroidApp && (
           <a
             href={APK_DOWNLOAD_PATH}
             download={APK_FILE_NAME}
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-red-600 text-zinc-200 hover:text-white border border-white/10 hover:border-transparent text-[11px] 2xl:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap"
-            title="Download PlacementOS Android App (.apk)"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 2xl:px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-red-600 text-zinc-200 hover:text-white border border-white/10 hover:border-transparent text-[11px] 2xl:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap"
+            title="Download PlacementOS APK"
           >
             <Download className="w-3.5 h-3.5 text-red-400" />
-            <span>Get APK</span>
+            <span className="sm:hidden">APK</span>
+            <span className="hidden sm:inline">Get APK</span>
           </a>
         )}
 
         {/* + Quick Action Menu */}
-        <div className="relative" ref={actionsRef}>
+        <div className="relative hidden sm:block" ref={actionsRef}>
           <button
             type="button"
             onClick={() => setIsActionsDropdownOpen((prev) => !prev)}

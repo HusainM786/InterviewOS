@@ -114,7 +114,7 @@ export function AuthGatewayPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#06070a] text-zinc-100 flex flex-col justify-center items-center p-4 sm:p-8 relative selection:bg-red-600/30 selection:text-white font-sans overflow-hidden">
+    <div className="min-h-[100dvh] bg-[#06070a] text-zinc-100 flex flex-col justify-center items-center p-3.5 sm:p-8 relative selection:bg-red-600/30 selection:text-white font-sans overflow-x-hidden overflow-y-auto">
       {/* Interactive Waves Background */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <InteractiveWavesBackground
@@ -142,11 +142,11 @@ export function AuthGatewayPage() {
       />
 
       {/* Centered Cupertino Glass Card */}
-      <div className="relative z-10 w-full max-w-lg bg-[#0c0d14]/90 backdrop-blur-xl border border-white/[0.08] rounded-3xl p-5 sm:p-10 shadow-2xl space-y-6">
+      <div className="relative z-10 w-full max-w-lg bg-[#0c0d14]/90 backdrop-blur-xl border border-white/[0.08] rounded-3xl p-5 sm:p-8 shadow-2xl space-y-4 sm:space-y-5 my-2">
         {/* Brand Header */}
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-300 text-[11px] font-mono">
-            <ShieldCheck className="w-3.5 h-3.5" />
+        <div className="text-center space-y-1.5 sm:space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-300 text-[10px] sm:text-[11px] font-mono">
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
             <span>IIIT Naya Raipur Placement Portal</span>
           </div>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
@@ -319,8 +319,10 @@ export function AuthGatewayPage() {
         </form>
 
         {/* Divider */}
-        <div className="relative flex items-center justify-center">
-          <div className="border-t border-white/10 w-full" />
+        <div className="relative flex items-center justify-center py-0.5">
+          <div className="absolute inset-0 flex items-center">
+            <div className="border-t border-white/10 w-full" />
+          </div>
           <span className="bg-[#0c0d14] px-3 text-[11px] font-mono text-zinc-500 uppercase tracking-wider relative">
             Quick Access
           </span>
@@ -331,21 +333,21 @@ export function AuthGatewayPage() {
           type="button"
           onClick={handleQuickDemo}
           disabled={loading}
-          className="w-full py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-semibold text-zinc-200 hover:text-white flex items-center justify-center gap-2.5 transition-all cursor-pointer group"
+          className="w-full py-2.5 sm:py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-semibold text-zinc-200 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer group"
         >
-          <Sparkles className="w-4 h-4 text-amber-400 group-hover:rotate-12 transition-transform" />
-          <span>Continue with Demo Student (demo@placementos.dev)</span>
+          <Sparkles className="w-4 h-4 text-amber-400 group-hover:rotate-12 transition-transform shrink-0" />
+          <span className="truncate">Continue with Demo Student</span>
         </button>
 
-        {/* Android App Download CTA */}
+        {/* Android App Download CTA - visible on both phone & desktop browsers */}
         {!isRunningInAndroidApp() && (
           <a
             href={APK_DOWNLOAD_PATH}
             download={APK_FILE_NAME}
-            className="w-full py-2.5 px-4 rounded-xl bg-red-600/10 hover:bg-red-600 border border-red-500/25 hover:border-transparent text-xs font-semibold text-red-300 hover:text-white flex items-center justify-center gap-2 transition-all"
+            className="w-full py-2.5 px-4 rounded-xl bg-red-600/15 hover:bg-red-600 border border-red-500/35 hover:border-transparent text-xs font-semibold text-red-200 hover:text-white flex items-center justify-center gap-2 transition-all shadow-sm"
           >
-            <Download className="w-4 h-4" />
-            <span>Download PlacementOS Android App (.apk)</span>
+            <Download className="w-4 h-4 shrink-0" />
+            <span>Download PlacementOS APK</span>
           </a>
         )}
 
