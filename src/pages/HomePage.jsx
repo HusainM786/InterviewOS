@@ -1,7 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePlacement } from '../context/PlacementContext';
-import { InstallAppCard } from '../components/specialized/InstallAppButton';
 import {
   Flame,
   CheckCircle2,
@@ -65,8 +64,6 @@ export function HomePage() {
           </div>
         </div>
       </section>
-
-      <InstallAppCard />
 
       {/* ───────────────────────────────────────────────────────────── */}
       {/* KEY METRICS & DAILY STREAK (Generous 4-Column Cards) */}
