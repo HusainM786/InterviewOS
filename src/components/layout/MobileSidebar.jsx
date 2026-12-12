@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { usePlacement } from '../../context/PlacementContext';
-import { InstallAppButton } from '../specialized/InstallAppButton';
+import { InstallAppBlock } from '../specialized/InstallAppButton';
 import {
   X,
   Flame,
@@ -128,9 +128,9 @@ export function MobileSidebar({ isOpen, onClose, navLinks }) {
           })}
         </nav>
 
-        {/* Bottom: install + sign out */}
-        <div className="px-4 py-4 border-t border-white/[0.08] space-y-3 shrink-0">
-          <InstallAppButton className="w-full flex justify-center" />
+        {/* Bottom: app download + sign out */}
+        <div className="px-4 py-4 border-t border-white/[0.08] space-y-3 shrink-0 max-h-[55%] overflow-y-auto">
+          <InstallAppBlock />
           {isAuthenticated && (
             <button
               onClick={() => {

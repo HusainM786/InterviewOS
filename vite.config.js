@@ -47,7 +47,14 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api\//],
+        // Never let the SPA fallback hijack API calls, the APK download,
+        // or the Android Digital Asset Links file.
+        navigateFallbackDenylist: [
+          /^\/api\//,
+          /^\/downloads\//,
+          /^\/\.well-known\//,
+        ],
+        // The APK is intentionally NOT precached (it is large and not needed offline)
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest}'],
         runtimeCaching: [
           {
