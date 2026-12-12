@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { usePlacement } from '../../context/PlacementContext';
-import { X, User, GraduationCap, Building2, Target, Check } from 'lucide-react';
+import { X, Check, LogOut } from 'lucide-react';
 
 export function ProfileModal() {
-  const { userProfile, updateProfile, isProfileModalOpen, setIsProfileModalOpen } = usePlacement();
+  const navigate = useNavigate();
+  const { userProfile, updateProfile, isProfileModalOpen, setIsProfileModalOpen, logout } = usePlacement();
 
   const [formData, setFormData] = useState({
     name: userProfile.name,
@@ -63,8 +65,8 @@ export function ProfileModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85">
-      <div className="relative w-full max-w-xl bg-[#0c0d14] border border-white/[0.08] rounded-3xl p-8 shadow-2xl z-10">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85">
+      <div className="relative w-full max-w-xl max-h-[90dvh] overflow-y-auto bg-[#0c0d14] border border-white/[0.08] rounded-3xl p-5 sm:p-8 shadow-2xl z-10">
         <div className="flex items-center justify-between pb-6 border-b border-white/[0.08]">
           <div>
             <h3 className="font-display font-bold text-2xl text-white">Your Placement Profile</h3>
@@ -164,20 +166,35 @@ export function ProfileModal() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-white/[0.08] flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
-              onClick={() => setIsProfileModalOpen(false)}
-              className="px-5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-zinc-300 transition-colors cursor-pointer"
+              onClick={() => {
+                setIsProfileModalOpen(false);
+                logout();
+                navigate('/', { replace: true });
+              }}
+              className="px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-600 border border-red-500/25 hover:border-transparent text-xs font-semibold text-red-300 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
             >
-              Cancel
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Logout</span>
             </button>
-            <button
-              type="submit"
-              className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-semibold text-white shadow-md shadow-red-600/30 transition-colors cursor-pointer"
-            >
-              Save Profile Changes
-            </button>
+
+            <div className="flex items-center gap-3 ml-auto">
+              <button
+                type="button"
+                onClick={() => setIsProfileModalOpen(false)}
+                className="px-5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-zinc-300 transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-semibold text-white shadow-md shadow-red-600/30 transition-colors cursor-pointer"
+              >
+                Save Profile Changes
+              </button>
+            </div>
           </div>
         </form>
       </div>
