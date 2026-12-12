@@ -38,6 +38,7 @@ export function CodeEditorModal() {
   const [language, setLanguage] = useState('javascript');
   const [code, setCode] = useState('');
   const [activeTab, setActiveTab] = useState('description'); // 'description' | 'editorial' | 'custom' | 'testcases' | 'output' | 'console' | 'submissions'
+  const [mobilePane, setMobilePane] = useState('problem'); // 'problem' | 'editor'
   const [testOutput, setTestOutput] = useState(null);
   const [isRunning, setIsRunning] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -164,12 +165,14 @@ export function CodeEditorModal() {
   const handleLoadSolutionToEditor = (solCode) => {
     setCode(solCode);
     setActiveTab('description');
+    setMobilePane('editor');
   };
 
   // Run against sample test cases
   const handleRunCode = async () => {
     setIsRunning(true);
     setActiveTab('output');
+    setMobilePane('problem');
 
     try {
       const result = await runSolution(code, language, activeCodeProblem);
@@ -219,6 +222,7 @@ export function CodeEditorModal() {
   const handleSubmit = async () => {
     setIsRunning(true);
     setActiveTab('output');
+    setMobilePane('problem');
 
     try {
       const result = await runSolution(code, language, activeCodeProblem);
@@ -265,16 +269,16 @@ export function CodeEditorModal() {
   const submissions = submissionsMap?.[activeCodeProblem.id] || [];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-7xl h-[94vh] bg-[#0c0d14] border border-white/[0.08] rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-7xl h-[100dvh] sm:h-[94vh] bg-[#0c0d14] border border-white/[0.08] rounded-none sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
         {/* Top Header Toolbar */}
-        <div className="h-16 border-b border-white/[0.08] px-6 flex items-center justify-between bg-white/[0.02]">
-          <div className="flex items-center gap-3">
-            <span className="font-display font-bold text-lg text-white">
+        <div className="min-h-14 sm:h-16 border-b border-white/[0.08] px-3.5 sm:px-6 py-2.5 sm:py-0 flex flex-wrap items-center justify-between gap-2 bg-white/[0.02] shrink-0">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            <span className="font-display font-bold text-sm sm:text-lg text-white truncate">
               {activeCodeProblem.title}
             </span>
             <span
-              className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+              className={`px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold shrink-0 ${
                 activeCodeProblem.difficulty === 'Easy'
                   ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                   : activeCodeProblem.difficulty === 'Medium'
@@ -284,24 +288,24 @@ export function CodeEditorModal() {
             >
               {activeCodeProblem.difficulty}
             </span>
-            <span className="hidden sm:inline px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-red-500/10 text-red-300 border border-red-500/20">
+            <span className="hidden sm:inline px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-red-500/10 text-red-300 border border-red-500/20 shrink-0">
               {activeCodeProblem.tag}
             </span>
             {activeCodeProblem.type && (
-              <span className="hidden md:inline px-2 py-0.5 rounded-md text-[10px] font-mono bg-white/[0.04] text-zinc-400 border border-white/5">
+              <span className="hidden md:inline px-2 py-0.5 rounded-md text-[10px] font-mono bg-white/[0.04] text-zinc-400 border border-white/5 shrink-0">
                 {activeCodeProblem.type}
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Language Selector */}
             <select
               value={language}
               onChange={(e) => handleLanguageChange(e.target.value)}
-              className="px-3.5 py-1.5 rounded-xl bg-[#151823] border border-white/10 text-xs font-medium text-white focus:outline-none focus:border-red-500 cursor-pointer"
+              className="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-[#151823] border border-white/10 text-[11px] sm:text-xs font-medium text-white focus:outline-none focus:border-red-500 cursor-pointer"
             >
-              <option value="javascript">JavaScript (Live V8 Engine)</option>
+              <option value="javascript">JavaScript (V8)</option>
               <option value="python">Python 3</option>
               <option value="cpp">C++ 20</option>
               <option value="java">Java 17</option>
@@ -309,7 +313,7 @@ export function CodeEditorModal() {
 
             <button
               onClick={() => setActiveCodeProblem(null)}
-              className="p-2 rounded-full hover:bg-white/10 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-full hover:bg-white/10 text-zinc-400 hover:text-white transition-colors cursor-pointer"
               title="Close Editor"
             >
               <X className="w-5 h-5" />
@@ -317,10 +321,36 @@ export function CodeEditorModal() {
           </div>
         </div>
 
-        {/* Main Body: 2 Split Columns */}
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 overflow-hidden">
+        {/* Mobile / Tablet Pane Switcher */}
+        <div className="lg:hidden grid grid-cols-2 gap-1.5 p-2 border-b border-white/[0.08] bg-[#090a0f] shrink-0">
+          <button
+            type="button"
+            onClick={() => setMobilePane('problem')}
+            className={`py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+              mobilePane === 'problem'
+                ? 'bg-red-600 text-white shadow-md shadow-red-600/25'
+                : 'bg-white/[0.03] text-zinc-400 hover:text-white'
+            }`}
+          >
+            Problem & Results
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobilePane('editor')}
+            className={`py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+              mobilePane === 'editor'
+                ? 'bg-red-600 text-white shadow-md shadow-red-600/25'
+                : 'bg-white/[0.03] text-zinc-400 hover:text-white'
+            }`}
+          >
+            Code Editor
+          </button>
+        </div>
+
+        {/* Main Body: 2 Split Columns on Desktop, Switchable Full-Height Panes on Mobile */}
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 overflow-hidden min-h-0">
           {/* Left Column: Problem Workspace & Verification Tabs */}
-          <div className="border-r border-white/[0.08] flex flex-col h-full bg-[#090a0f] overflow-hidden">
+          <div className={`${mobilePane === 'problem' ? 'flex' : 'hidden lg:flex'} border-r border-white/[0.08] flex-col h-full min-h-0 bg-[#090a0f] overflow-hidden`}>
             {/* Scrollable Tab Navigation Bar */}
             <div className="h-12 border-b border-white/[0.08] px-4 flex items-center gap-1 bg-white/[0.01] overflow-x-auto no-scrollbar">
               <button
@@ -979,9 +1009,9 @@ export function CodeEditorModal() {
           </div>
 
           {/* Right Column: Code Editor with Line Numbers & Ergonomics */}
-          <div className="flex flex-col h-full bg-[#06070a] overflow-hidden">
+          <div className={`${mobilePane === 'editor' ? 'flex' : 'hidden lg:flex'} flex-col h-full min-h-0 bg-[#06070a] overflow-hidden`}>
             {/* Editor Action Bar */}
-            <div className="h-12 border-b border-white/[0.08] px-6 flex items-center justify-between bg-white/[0.01]">
+            <div className="h-12 border-b border-white/[0.08] px-4 sm:px-6 flex items-center justify-between bg-white/[0.01] shrink-0">
               <div className="flex items-center gap-3">
                 <span className="font-mono text-xs text-zinc-400">
                   solution.
@@ -1054,17 +1084,17 @@ export function CodeEditorModal() {
             </div>
 
             {/* Bottom Actions Bar */}
-            <div className="h-16 px-6 flex items-center justify-between bg-white/[0.02] shrink-0">
+            <div className="min-h-14 sm:h-16 px-3.5 sm:px-6 py-2.5 sm:py-0 flex items-center justify-between gap-3 bg-white/[0.02] shrink-0">
               <span className="text-[11px] text-zinc-500 font-mono hidden sm:inline">
                 Target:{' '}
                 <code className="text-zinc-400">{activeCodeProblem.functionName}(...)</code>
               </span>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
                 <button
                   onClick={handleRunCode}
                   disabled={isRunning}
-                  className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs font-semibold text-white border border-white/10 flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                  className="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs font-semibold text-white border border-white/10 flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Play className="w-3.5 h-3.5 text-zinc-300" />
                   <span>Run Tests</span>
@@ -1073,7 +1103,7 @@ export function CodeEditorModal() {
                 <button
                   onClick={handleSubmit}
                   disabled={isRunning}
-                  className="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-semibold text-white shadow-md shadow-red-600/30 flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                  className="flex-1 sm:flex-initial px-5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-semibold text-white shadow-md shadow-red-600/30 flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Submit Code</span>

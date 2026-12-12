@@ -15,9 +15,16 @@ import {
   X,
   ExternalLink,
   LogIn,
+  Download,
+  Menu,
 } from 'lucide-react';
 import { InteractiveWavesBackground } from '../components/canvas/InteractiveWavesBackground';
 import { usePlacement } from '../context/PlacementContext';
+import {
+  APK_DOWNLOAD_PATH,
+  APK_FILE_NAME,
+  isRunningInAndroidApp,
+} from '../utils/appDownload';
 
 const PLACEMENT_PROTOCOLS = {
   eliminationStrategy: {
@@ -110,6 +117,8 @@ export function HeroPage() {
   const navigate = useNavigate();
   const { userProfile, isAuthenticated, setIsAuthModalOpen, performanceStats } = usePlacement();
   const [activeProtocol, setActiveProtocol] = useState(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const inAndroidApp = isRunningInAndroidApp();
 
   return (
     <div className="min-h-screen w-full bg-[#06070a] text-white font-sans relative selection:bg-red-500/30 selection:text-white overflow-x-hidden">
@@ -152,74 +161,147 @@ export function HeroPage() {
       {/* ───────────────────────────────────────────────────────────── */}
       {/* HERO NAVIGATION BAR */}
       {/* ───────────────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-40 w-full bg-[#090a0f]/90 border-b border-white/[0.08] px-6 sm:px-12 h-20 flex items-center justify-between">
+      <header className="sticky top-0 z-40 w-full bg-[#090a0f]/95 backdrop-blur-md border-b border-white/[0.08] px-4 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-3">
         <div
           onClick={() => navigate('/')}
-          className="flex items-center gap-3 cursor-pointer select-none"
+          className="flex items-center gap-3 cursor-pointer select-none shrink-0"
         >
-          <span className="font-display font-bold text-2xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-100 to-red-400">
+          <span className="font-display font-bold text-xl sm:text-2xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-100 to-red-400">
             PlacementOS
           </span>
-          <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-red-500/10 text-red-400 border border-red-500/20">
+          <span className="hidden xl:inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-red-500/10 text-red-400 border border-red-500/20">
             Campus & Job Prep
           </span>
         </div>
 
-        <nav className="hidden lg:flex items-center gap-6 text-xs text-zinc-400 font-medium">
-          <button onClick={() => navigate('/aptitude')} className="hover:text-white transition-colors cursor-pointer">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-xs text-zinc-400 font-medium">
+          <button onClick={() => navigate('/aptitude')} className="hover:text-white transition-colors cursor-pointer whitespace-nowrap">
             Aptitude Arena
           </button>
-          <button onClick={() => navigate('/dsa')} className="hover:text-white transition-colors cursor-pointer">
+          <button onClick={() => navigate('/dsa')} className="hover:text-white transition-colors cursor-pointer whitespace-nowrap">
             DSA Studio
           </button>
-          <button onClick={() => navigate('/core-cs')} className="hover:text-white transition-colors cursor-pointer">
+          <button onClick={() => navigate('/core-cs')} className="hover:text-white transition-colors cursor-pointer whitespace-nowrap">
             Core CS Hub
           </button>
-          <button onClick={() => navigate('/companies')} className="hover:text-white transition-colors cursor-pointer">
+          <button onClick={() => navigate('/companies')} className="hover:text-white transition-colors cursor-pointer whitespace-nowrap">
             Company Tracks
           </button>
-          <button onClick={() => navigate('/tests')} className="hover:text-white transition-colors cursor-pointer">
+          <button onClick={() => navigate('/tests')} className="hover:text-white transition-colors cursor-pointer whitespace-nowrap">
             Mock Tests
           </button>
-          <button onClick={() => navigate('/alumni')} className="hover:text-white transition-colors cursor-pointer">
+          <button onClick={() => navigate('/alumni')} className="hover:text-white transition-colors cursor-pointer whitespace-nowrap">
             Alumni Network
           </button>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {!inAndroidApp && (
+            <a
+              href={APK_DOWNLOAD_PATH}
+              download={APK_FILE_NAME}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.05] hover:bg-red-600 text-zinc-200 hover:text-white border border-white/10 hover:border-transparent text-xs font-semibold transition-all cursor-pointer whitespace-nowrap"
+              title="Download PlacementOS Android App (.apk)"
+            >
+              <Download className="w-3.5 h-3.5 text-red-400" />
+              <span>Get APK</span>
+            </a>
+          )}
+
           {isAuthenticated ? (
             <button
               onClick={() => navigate('/workspace')}
-              className="px-5 py-2 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-semibold shadow-md shadow-red-600/30 flex items-center gap-2 transition-colors cursor-pointer"
+              className="px-4 sm:px-5 py-2 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-semibold shadow-md shadow-red-600/30 flex items-center gap-1.5 sm:gap-2 transition-colors cursor-pointer whitespace-nowrap"
             >
-              <span>Enter Workspace</span>
+              <span>Workspace</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           ) : (
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsAuthModalOpen(true)}
-                className="px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-white transition-colors cursor-pointer flex items-center gap-1.5"
+                className="hidden sm:flex px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-white transition-colors cursor-pointer items-center gap-1.5"
               >
                 <LogIn className="w-3.5 h-3.5" />
                 <span>Sign In</span>
               </button>
               <button
                 onClick={() => navigate('/workspace')}
-                className="px-5 py-2 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-semibold shadow-md shadow-red-600/30 flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-4 sm:px-5 py-2 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-semibold shadow-md shadow-red-600/30 flex items-center gap-1.5 sm:gap-2 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>Enter Arena</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           )}
+
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            className="lg:hidden p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+            title="Toggle Navigation Menu"
+          >
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
+
+        {/* Mobile Dropdown Navigation Drawer */}
+        {isMobileMenuOpen && (
+          <div className="lg:hidden absolute top-full left-0 w-full bg-[#0c0d14]/95 backdrop-blur-xl border-b border-white/10 shadow-2xl p-4 z-50 space-y-3">
+            <div className="grid grid-cols-2 gap-2 max-w-lg mx-auto">
+              {[
+                { label: 'Aptitude Arena', to: '/aptitude' },
+                { label: 'DSA Studio', to: '/dsa' },
+                { label: 'Core CS Hub', to: '/core-cs' },
+                { label: 'Company Tracks', to: '/companies' },
+                { label: 'Mock Tests', to: '/tests' },
+                { label: 'Alumni Network', to: '/alumni' },
+              ].map((item) => (
+                <button
+                  key={item.to}
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    navigate(item.to);
+                  }}
+                  className="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-xs font-medium text-zinc-200 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer text-center"
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <div className="max-w-lg mx-auto pt-2 border-t border-white/10 flex flex-col sm:flex-row gap-2">
+              {!inAndroidApp && (
+                <a
+                  href={APK_DOWNLOAD_PATH}
+                  download={APK_FILE_NAME}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex-1 py-2.5 px-4 rounded-xl bg-red-600/15 hover:bg-red-600 border border-red-500/30 text-red-200 hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download Android App (.apk)</span>
+                </a>
+              )}
+              {!isAuthenticated && (
+                <button
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsAuthModalOpen(true);
+                  }}
+                  className="sm:hidden py-2.5 px-4 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-semibold text-white flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>Sign In</span>
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </header>
 
       {/* ───────────────────────────────────────────────────────────── */}
       {/* FLAGSHIP HERO HEADLINE & CTA */}
       {/* ───────────────────────────────────────────────────────────── */}
-      <section className="relative z-10 pt-20 pb-16 px-6 sm:px-12 max-w-5xl mx-auto text-center space-y-8">
+      <section className="relative z-10 pt-12 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-12 max-w-5xl mx-auto text-center space-y-6 sm:space-y-8">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-xs text-red-300 font-semibold tracking-wide">
           <Sparkles className="w-3.5 h-3.5 text-red-400" />
           <span>CAMPUS PLACEMENT COMMAND SYSTEM • BATCH 2026/2027 & OFF-CAMPUS</span>

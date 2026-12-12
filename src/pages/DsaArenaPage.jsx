@@ -106,7 +106,7 @@ export function DsaArenaPage() {
             <span>Pick Random Problem</span>
           </button>
 
-          <div className="p-4 rounded-2xl bg-[#0f1118] border border-white/[0.07] shrink-0 min-w-[220px] space-y-2">
+          <div className="p-4 rounded-2xl bg-[#0f1118] border border-white/[0.07] shrink-0 w-full sm:w-auto sm:min-w-[220px] space-y-2">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-zinc-400">Curriculum Progress</span>
               <span className="text-emerald-400 font-bold">
@@ -229,7 +229,7 @@ export function DsaArenaPage() {
             return (
               <div
                 key={problem.id}
-                className="p-8 rounded-3xl bg-[#0f1118] border border-white/[0.07] hover:border-red-500/30 transition-colors flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+                className="p-5 sm:p-8 rounded-3xl bg-[#0f1118] border border-white/[0.07] hover:border-red-500/30 transition-colors flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6"
               >
                 <div className="space-y-3 max-w-2xl">
                   <div className="flex flex-wrap items-center gap-2.5">

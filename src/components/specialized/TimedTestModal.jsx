@@ -129,51 +129,51 @@ export function TimedTestModal() {
   const currentCorrectIdx = currentQ.correctIndex !== undefined ? currentQ.correctIndex : currentQ.correct;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl max-h-[92vh] bg-[#0c0d14] border border-white/[0.08] rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-6 bg-black/85 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-4xl h-[100dvh] sm:h-auto sm:max-h-[92vh] bg-[#0c0d14] border border-white/[0.08] rounded-none sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
         {/* Top Header */}
-        <div className="h-16 px-6 border-b border-white/[0.08] flex items-center justify-between bg-white/[0.02] shrink-0">
-          <div>
-            <h3 className="font-display font-bold text-base text-white">{activeTimedTest.title}</h3>
-            <span className="text-xs text-red-400 font-medium">{activeTimedTest.company} Pattern Simulation</span>
+        <div className="min-h-16 px-4 sm:px-6 py-3 sm:py-0 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2 bg-white/[0.02] shrink-0">
+          <div className="min-w-0">
+            <h3 className="font-display font-bold text-sm sm:text-base text-white truncate">{activeTimedTest.title}</h3>
+            <span className="text-[11px] sm:text-xs text-red-400 font-medium">{activeTimedTest.company} Pattern Simulation</span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             {!isSubmitted && (
               <div
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-xs font-semibold ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] sm:text-xs font-semibold ${
                   timeLeftSeconds < 300
                     ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 animate-pulse'
                     : 'bg-red-500/10 text-red-300 border border-red-500/20'
                 }`}
               >
                 <Clock className="w-3.5 h-3.5" />
-                <span>Time Left: {formatTime(timeLeftSeconds)}</span>
+                <span>{formatTime(timeLeftSeconds)}</span>
               </div>
             )}
 
             {!isSubmitted ? (
               <button
                 onClick={handleSubmitTest}
-                className="px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-xs font-semibold text-white shadow-md transition-colors cursor-pointer"
+                className="px-3.5 sm:px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-xs font-semibold text-white shadow-md transition-colors cursor-pointer whitespace-nowrap"
               >
-                Submit Test
+                Submit
               </button>
             ) : (
               <div className="flex items-center gap-2">
                 <button
                   onClick={handleRetakeTest}
-                  className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-semibold text-white transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-semibold text-white transition-colors cursor-pointer flex items-center gap-1.5"
                   title="Generate brand new questions for this simulation"
                 >
                   <RotateCcw className="w-3.5 h-3.5 text-zinc-400" />
-                  <span>Retake with Fresh Questions</span>
+                  <span className="hidden sm:inline">Retake Fresh</span>
                 </button>
                 <button
                   onClick={() => setActiveTimedTest(null)}
-                  className="px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-xs font-semibold text-white transition-colors cursor-pointer"
+                  className="px-3.5 sm:px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-xs font-semibold text-white transition-colors cursor-pointer"
                 >
-                  Close Results
+                  Close
                 </button>
               </div>
             )}
@@ -189,9 +189,9 @@ export function TimedTestModal() {
 
         {/* Main Body */}
         {!isSubmitted ? (
-          <div className="flex-1 grid grid-cols-1 md:grid-cols-3 overflow-hidden">
+          <div className="flex-1 grid grid-cols-1 md:grid-cols-3 overflow-y-auto md:overflow-hidden min-h-0">
             {/* Left 2 Cols: Active Question */}
-            <div className="md:col-span-2 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto space-y-6">
+            <div className="md:col-span-2 p-4 sm:p-8 flex flex-col justify-between md:overflow-y-auto space-y-6">
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-zinc-400">
@@ -263,7 +263,7 @@ export function TimedTestModal() {
             </div>
 
             {/* Right 1 Col: Question Navigation Grid Palette */}
-            <div className="border-t md:border-t-0 md:border-l border-white/[0.08] p-6 bg-[#090a0f] flex flex-col justify-between">
+            <div className="border-t md:border-t-0 md:border-l border-white/[0.08] p-4 sm:p-6 bg-[#090a0f] flex flex-col justify-between md:overflow-y-auto">
               <div className="space-y-4">
                 <h5 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
                   Question Palette ({testQuestions.length})

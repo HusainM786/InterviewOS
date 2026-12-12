@@ -52,12 +52,12 @@ export function Layout() {
       <Navbar />
 
       {/* Main Content Area - Generous, Unsquished Spacing */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 relative z-10">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-3.5 sm:px-8 lg:px-12 py-6 sm:py-10 relative z-10">
         <Outlet />
       </main>
 
       {/* Sleek Minimal Footer */}
-      <footer className="border-t border-white/[0.07] py-10 px-6 sm:px-12 text-center text-xs text-zinc-500 relative z-10 max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="border-t border-white/[0.07] py-8 sm:py-10 px-4 sm:px-12 text-center text-xs text-zinc-500 relative z-10 max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between gap-4 pb-[calc(2rem+env(safe-area-inset-bottom))]">
         <div>
           <span className="text-zinc-300 font-medium">PlacementOS</span> • Complete Campus & Off-Campus Preparation
         </div>

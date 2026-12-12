@@ -2,6 +2,11 @@ import React, { useState, useRef, useEffect } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { usePlacement } from '../../context/PlacementContext';
 import {
+  APK_DOWNLOAD_PATH,
+  APK_FILE_NAME,
+  isRunningInAndroidApp,
+} from '../../utils/appDownload';
+import {
   Flame,
   LogIn,
   LogOut,
@@ -15,6 +20,8 @@ import {
   Users,
   Menu,
   X,
+  Download,
+  Smartphone,
 } from 'lucide-react';
 
 export function Navbar() {
@@ -31,6 +38,7 @@ export function Navbar() {
   const [isActionsDropdownOpen, setIsActionsDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const actionsRef = useRef(null);
+  const inAndroidApp = isRunningInAndroidApp();
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -60,30 +68,30 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#090a0f] border-b border-white/[0.08] px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+    <header className="sticky top-0 z-40 w-full bg-[#090a0f]/95 backdrop-blur-md border-b border-white/[0.08] px-3 sm:px-6 xl:px-10 h-16 sm:h-20 flex items-center justify-between gap-2">
       {/* Brand Logo Wordmark */}
       <div
         onClick={() => navigate(isAuthenticated ? '/workspace' : '/')}
-        className="flex items-center gap-3 cursor-pointer select-none group"
+        className="flex items-center gap-2.5 cursor-pointer select-none group shrink-0"
         title="PlacementOS Home"
       >
-        <span className="font-display font-bold text-2xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-100 to-red-400">
+        <span className="font-display font-bold text-xl sm:text-2xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-100 to-red-400">
           PlacementOS
         </span>
-        <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-red-500/10 text-red-400 border border-red-500/20">
+        <span className="hidden 2xl:inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-red-500/10 text-red-400 border border-red-500/20 whitespace-nowrap">
           IIIT Naya Raipur
         </span>
       </div>
 
-      {/* Pure Typography Segmented Navigation Bar (Desktop) */}
-      <nav className="hidden xl:flex items-center gap-1.5 p-1 rounded-full bg-white/[0.03] border border-white/10">
+      {/* Pure Typography Segmented Navigation Bar (Laptop & Desktop) */}
+      <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 p-1 rounded-full bg-white/[0.03] border border-white/10">
         {navLinks.map((link) => {
           const isActive = location.pathname === link.to;
           return (
             <NavLink
               key={link.to}
               to={link.to}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-150 cursor-pointer ${
+              className={`px-2.5 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-xs font-medium transition-colors duration-150 cursor-pointer whitespace-nowrap ${
                 isActive
                   ? 'bg-red-600 text-white font-semibold shadow-[0_0_15px_rgba(239,68,68,0.35)]'
                   : 'text-zinc-300 hover:text-white hover:bg-white/[0.06]'
@@ -95,17 +103,30 @@ export function Navbar() {
         })}
       </nav>
 
-      {/* Right Controls: Quick Action, Streak & Profile */}
-      <div className="flex items-center gap-3">
+      {/* Right Controls: Quick Action, APK Download, Streak & Profile */}
+      <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        {/* Download Android APK Button (Menu Bar) */}
+        {!inAndroidApp && (
+          <a
+            href={APK_DOWNLOAD_PATH}
+            download={APK_FILE_NAME}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-red-600 text-zinc-200 hover:text-white border border-white/10 hover:border-transparent text-xs font-semibold transition-all cursor-pointer whitespace-nowrap"
+            title="Download PlacementOS Android App (.apk)"
+          >
+            <Download className="w-3.5 h-3.5 text-red-400 group-hover:text-white" />
+            <span>Get APK</span>
+          </a>
+        )}
+
         {/* + Quick Action Menu */}
         <div className="relative" ref={actionsRef}>
           <button
             type="button"
             onClick={() => setIsActionsDropdownOpen((prev) => !prev)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-600/15 hover:bg-red-600 text-red-300 hover:text-white border border-red-500/30 hover:border-transparent text-xs font-semibold transition-all cursor-pointer shadow-sm"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-red-600/15 hover:bg-red-600 text-red-300 hover:text-white border border-red-500/30 hover:border-transparent text-xs font-semibold transition-all cursor-pointer shadow-sm"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">Quick Action</span>
+            <span className="hidden xl:inline">Quick Action</span>
             <ChevronDown className="w-3 h-3 text-red-400" />
           </button>
 
@@ -183,6 +204,18 @@ export function Navbar() {
                   <Users className="w-3.5 h-3.5 text-sky-400" />
                   <span>Connect with Alumni</span>
                 </button>
+
+                {!inAndroidApp && (
+                  <a
+                    href={APK_DOWNLOAD_PATH}
+                    download={APK_FILE_NAME}
+                    onClick={() => setIsActionsDropdownOpen(false)}
+                    className="w-full text-left px-3 py-2 rounded-xl text-red-300 hover:text-white hover:bg-red-600/20 border-t border-white/5 mt-1 pt-2 transition-colors cursor-pointer flex items-center gap-2 font-medium"
+                  >
+                    <Smartphone className="w-3.5 h-3.5 text-red-400" />
+                    <span>Download Android App (APK)</span>
+                  </a>
+                )}
               </div>
             </div>
           )}
@@ -190,25 +223,26 @@ export function Navbar() {
 
         {/* Streak Pill */}
         <div
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-semibold text-red-300"
+          className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-semibold text-red-300 whitespace-nowrap"
           title={`${userProfile.currentStreak} day study streak`}
         >
           <Flame className="w-3.5 h-3.5 text-red-400 fill-red-400" />
-          <span>{userProfile.currentStreak} Days</span>
+          <span className="sm:hidden">{userProfile.currentStreak}d</span>
+          <span className="hidden sm:inline">{userProfile.currentStreak} Days</span>
         </div>
 
         {/* Authenticated Profile or Sign In Button */}
         {isAuthenticated ? (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={() => setIsProfileModalOpen(true)}
-              className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-white transition-colors cursor-pointer whitespace-nowrap"
+              className="flex items-center gap-2 px-2 sm:px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-white transition-colors cursor-pointer whitespace-nowrap"
               title="Edit Profile"
             >
               <div className="w-5 h-5 rounded-full bg-red-600/30 text-red-300 flex items-center justify-center text-[10px] font-bold">
                 {userProfile.name ? userProfile.name.charAt(0) : 'U'}
               </div>
-              <span className="hidden sm:inline">{userProfile.name}</span>
+              <span className="hidden md:inline max-w-[100px] truncate">{userProfile.name}</span>
             </button>
 
             <button
@@ -216,7 +250,7 @@ export function Navbar() {
                 logout();
                 navigate('/');
               }}
-              className="p-1.5 rounded-full hover:bg-white/10 text-zinc-400 hover:text-red-400 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex p-1.5 rounded-full hover:bg-white/10 text-zinc-400 hover:text-red-400 transition-colors cursor-pointer"
               title="Sign Out"
             >
               <LogOut className="w-4 h-4" />
@@ -225,7 +259,7 @@ export function Navbar() {
         ) : (
           <button
             onClick={() => setIsAuthModalOpen(true)}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-xs font-semibold text-white shadow-md shadow-red-600/30 transition-colors cursor-pointer whitespace-nowrap"
+            className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-xs font-semibold text-white shadow-md shadow-red-600/30 transition-colors cursor-pointer whitespace-nowrap"
           >
             <LogIn className="w-3.5 h-3.5" />
             <span>Sign In</span>
@@ -235,7 +269,7 @@ export function Navbar() {
         {/* Mobile / Tablet Menu Toggle */}
         <button
           onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-          className="xl:hidden p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+          className="lg:hidden p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-300 hover:text-white transition-colors cursor-pointer"
           title="Toggle Navigation Menu"
         >
           {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -244,7 +278,7 @@ export function Navbar() {
 
       {/* Mobile Navigation Dropdown Overlay */}
       {isMobileMenuOpen && (
-        <div className="xl:hidden absolute top-full left-0 w-full bg-[#0c0d14] border-b border-white/10 shadow-2xl p-4 z-50 animate-in slide-in-from-top-2 duration-150">
+        <div className="lg:hidden absolute top-full left-0 w-full bg-[#0c0d14]/95 backdrop-blur-xl border-b border-white/10 shadow-2xl p-4 z-50 animate-in slide-in-from-top-2 duration-150 space-y-3">
           <div className="grid grid-cols-2 gap-2 max-w-lg mx-auto">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.to;
@@ -262,6 +296,34 @@ export function Navbar() {
                 </NavLink>
               );
             })}
+          </div>
+
+          <div className="max-w-lg mx-auto pt-2 border-t border-white/10 flex flex-col sm:flex-row gap-2">
+            {!inAndroidApp && (
+              <a
+                href={APK_DOWNLOAD_PATH}
+                download={APK_FILE_NAME}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex-1 py-2.5 px-4 rounded-xl bg-red-600/15 hover:bg-red-600 border border-red-500/30 text-red-200 hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download Android App (.apk)</span>
+              </a>
+            )}
+
+            {isAuthenticated && (
+              <button
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  logout();
+                  navigate('/');
+                }}
+                className="sm:hidden py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-300 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5 text-red-400" />
+                <span>Sign Out ({userProfile.name})</span>
+              </button>
+            )}
           </div>
         </div>
       )}
